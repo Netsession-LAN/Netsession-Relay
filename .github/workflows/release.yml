@@ -78,7 +78,7 @@ jobs:
           tags: ${{ env.TAGS }}
       # rebuilding a tag leaves the previous image index and its platform images untagged; delete them. The action
       # keeps every platform image a tagged index still points to (a plain "delete untagged" would break the tags).
-      - uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+      - uses: dataaxiom/ghcr-cleanup-action@v1.3.0
         with:
           package: netsession-relay
           delete-untagged: true
