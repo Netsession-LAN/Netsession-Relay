@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="{{static "ns/tokens.css"}}">
 <link rel="stylesheet" href="{{static "app.css"}}">
 {{if and (eq .Theme "98") (ne .Nav "setup")}}<link rel="stylesheet" href="{{static "theme98.css"}}">{{end}}
-<script type="application/json" id="i18n">{{jsCatalog}}</script>
+{{/* nosemgrep: generic.html-templates.security.var-in-script-tag.var-in-script-tag - JSON catalog, html/template escapes it for the script context */}}<script type="application/json" id="i18n">{{jsCatalog}}</script>
 {{/* parts of the UI script in this order: app-core.js first (window.NSR), app-live.js last (it starts the live updates) */}}
 <script src="{{static "app-core.js"}}" defer></script>
 <script src="{{static "app-confirm.js"}}" defer></script>

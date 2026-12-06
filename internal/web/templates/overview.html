@@ -78,7 +78,7 @@
   <ul class="tiles" id="tiles">
     {{range $l.VLANs}}
     <li class="tile" id="netz-{{.VID}}" data-vlan="{{.VID}}" data-status="{{.Status}}" tabindex="-1">
-      <a class="tile-link" href="{{if .AlarmKind}}#alarm-{{.AlarmKind}}{{else if $admin}}/netz#netz-{{.VID}}{{else}}#netz-{{.VID}}{{end}}" data-href="{{if $admin}}/netz#netz-{{.VID}}{{else}}#netz-{{.VID}}{{end}}">
+      {{/* nosemgrep: generic.html-templates.security.var-in-href.var-in-href - fragments and fixed paths with a numeric VLAN ID */}}<a class="tile-link" href="{{if .AlarmKind}}#alarm-{{.AlarmKind}}{{else if $admin}}/netz#netz-{{.VID}}{{else}}#netz-{{.VID}}{{end}}" data-href="{{if $admin}}/netz#netz-{{.VID}}{{else}}#netz-{{.VID}}{{end}}">
         <span class="key" aria-hidden="true">{{.Key}}</span>
         <span class="tile-body">
           <span class="tile-name">{{.Name}}<span class="sr">:</span></span>

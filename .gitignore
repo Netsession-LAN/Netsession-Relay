@@ -25,3 +25,8 @@ __pycache__/
 /lab/.cover/
 /.cover-unit/
 /coverage.out
+
+# CI reports (ci-standards: test, ns-quality)
+/coverage.xml
+/cover.out
+/ns-quality/

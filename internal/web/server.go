@@ -50,6 +50,8 @@ type Server struct {
 	Engine  Engine
 	Log     *slog.Logger
 	Version string
+	// Commit is the full git SHA of the build; /healthz sends it as X-Git-SHA (empty: no header).
+	Commit string
 	// Secure forces the Secure flag on cookies and HSTS (NSRELAY_COOKIE_SECURE=1), Insecure switches both off
 	// (=0). With neither, HTTPS is detected per request (security.go, secure).
 	Secure   bool
@@ -328,6 +330,9 @@ func (s *Server) degraded(what string, err error) {
 // ---- health ----
 
 func (s *Server) healthz(w http.ResponseWriter, r *http.Request) {
+	if s.Commit != "" {
+		w.Header().Set("X-Git-SHA", s.Commit)
+	}
 	if err := s.Store.Ping(r.Context()); err != nil {
 		s.Log.Error("healthz: database", "err", err)
 		http.Error(w, "database not available", http.StatusServiceUnavailable)

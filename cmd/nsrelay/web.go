@@ -61,6 +61,7 @@ func runWeb(args []string, _, stderr io.Writer) int {
 		log.Error("web templates", "err", err)
 		return 1
 	}
+	ui.Commit = buildCommit()
 	configureFromEnv(ui, log)
 	warnOpenSetup(ctx, st, log)
 	ui.Outputs.SetSNMPAddr(os.Getenv("NSRELAY_SNMP_ADDR"))

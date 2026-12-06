@@ -18,7 +18,7 @@ var zabbixNS = [16]byte{0x6f, 0x1d, 0x3c, 0x52, 0x0d, 0x1e, 0x4c, 0x55, 0x9a, 0x
 
 // zuuid is uuid5(zabbixNS, name) with the version/variant bits of a UUIDv4 (Zabbix only accepts v4 syntax).
 func zuuid(name string) string {
-	h := sha1.New() //nolint:gosec // G401: SHA-1 only derives a stable name-based UUID for the Zabbix template
+	h := sha1.New() //nolint:gosec // G401: SHA-1 only derives a stable name-based UUID for the Zabbix template // nosemgrep: go.lang.security.audit.crypto.use_of_weak_crypto.use-of-sha1 - same reason
 	h.Write(zabbixNS[:])
 	h.Write([]byte(name))
 	b := h.Sum(nil)[:16]

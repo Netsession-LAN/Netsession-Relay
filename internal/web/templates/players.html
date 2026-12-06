@@ -29,7 +29,7 @@
       <span class="role" data-role="{{.Role}}"><i class="dot" aria-hidden="true"></i>{{roleLabel .Role}}</span>
       <span class="prow-time" title="{{t "%s Pakete" (num .Count)}}"><span class="prow-since">{{t "seit"}} {{ts .First "time"}} · </span>{{.Ago}}</span>
       {{if .Server}}<span class="prow-srv small" title="{{t "Vom Relay abgefragt: Der Server meldet sich nicht selbst, er antwortet nur auf Suchanfragen"}}">{{if .SrvName}}<span class="prow-srvname">{{.SrvName}}</span>{{if .SrvMap}} · <span class="mono">{{.SrvMap}}</span>{{end}}{{if .Slots}} · {{t "%s Spieler" .Slots}}{{end}}{{else}}{{t "antwortet auf die Abfrage des Relays"}}{{end}}</span>{{end}}
-      {{if .Scanner}}<span class="prow-svc small">{{t "fragt %d Spiele ab" .Spread}}{{if $.Admin}} · <a href="{{serviceURL .IP}}" title="{{t "Als Dienst markieren (z. B. Discord-Notifier), zählt dann nicht mehr mit"}}">{{t "Dienst?"}}</a>{{end}}</span>{{end}}
+      {{/* nosemgrep: generic.html-templates.security.var-in-href.var-in-href - serviceURL builds a fixed path with an escaped IP */}}{{if .Scanner}}<span class="prow-svc small">{{t "fragt %d Spiele ab" .Spread}}{{if $.Admin}} · <a href="{{serviceURL .IP}}" title="{{t "Als Dienst markieren (z. B. Discord-Notifier), zählt dann nicht mehr mit"}}">{{t "Dienst?"}}</a>{{end}}</span>{{end}}
     </li>
     {{end}}
   </ul>

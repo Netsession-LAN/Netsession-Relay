@@ -431,6 +431,30 @@ func TestHealthzHidesDatabaseError(t *testing.T) {
 	}
 }
 
+// /healthz names the deployed commit in X-Git-SHA (the nightly audit compares it with green pipelines); the body
+// stays "ok". Without a known commit there is no header.
+func TestHealthzGitSHA(t *testing.T) {
+	e := setup(t)
+	resp, err := http.Get(e.srv.URL + "/healthz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if _, ok := resp.Header["X-Git-Sha"]; ok {
+		t.Errorf("X-Git-SHA without a commit = %q", resp.Header.Get("X-Git-SHA"))
+	}
+	e.ui.Commit = "0123456789abcdef0123456789abcdef01234567"
+	resp, err = http.Get(e.srv.URL + "/healthz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	body, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	if got := resp.Header.Get("X-Git-SHA"); got != e.ui.Commit || string(body) != "ok\n" {
+		t.Errorf("healthz: X-Git-SHA %q, body %q", got, body)
+	}
+}
+
 // Many wrong passwords sent at the same moment must not all be checked: the attempt is counted before the
 // password check, so after the free attempts the rest is refused, however many connections the client opens.
 func TestParallelLoginsAreThrottled(t *testing.T) {

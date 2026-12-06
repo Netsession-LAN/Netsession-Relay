@@ -171,7 +171,7 @@
   {{if $g.Sources}}
   <details class="fold">
     <summary><span class="label">{{t "Quellen (%d)" (len $g.Sources)}}</span></summary>
-    <ul class="sources">{{range $g.Sources}}<li><a href="{{.}}" rel="noreferrer noopener" target="_blank" class="small">{{.}}</a></li>{{end}}</ul>
+    {{/* nosemgrep: generic.html-templates.security.var-in-href.var-in-href - html/template filters the URL scheme (javascript: becomes #ZgotmplZ) */}}<ul class="sources">{{range $g.Sources}}<li><a href="{{.}}" rel="noreferrer noopener" target="_blank" class="small">{{.}}</a></li>{{end}}</ul>
   </details>
   {{end}}
 </section>

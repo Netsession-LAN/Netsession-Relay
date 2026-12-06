@@ -3,7 +3,7 @@ package notify
 import (
 	"context"
 	"log/slog"
-	"math/rand/v2"
+	"math/rand/v2" // nosemgrep: go.lang.security.audit.crypto.math_random.math-random-used - only the jitter of the retry backoff
 	"sync"
 	"time"
 

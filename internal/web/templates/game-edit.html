@@ -1,6 +1,6 @@
 {{define "content"}}
 {{$f := .Data}}{{$csrf := .CSRF}}
-{{if $f.New}}<p class="crumbs"><a href="{{if eq $f.From "finder"}}/finder{{else}}/spiele{{end}}">{{icon "back"}}{{if eq $f.From "finder"}}{{t "Port-Finder"}}{{else}}{{t "Alle Spiele"}}{{end}}</a></p>
+{{if $f.New}}{{/* nosemgrep: generic.html-templates.security.var-in-href.var-in-href - fixed paths only */}}<p class="crumbs"><a href="{{if eq $f.From "finder"}}/finder{{else}}/spiele{{end}}">{{icon "back"}}{{if eq $f.From "finder"}}{{t "Port-Finder"}}{{else}}{{t "Alle Spiele"}}{{end}}</a></p>
 {{else}}<p class="crumbs"><a href="/spiele/{{$f.ID}}">{{icon "back"}}{{$f.Name}}</a></p>{{end}}
 <span class="bar"></span>
 {{if $f.New}}<h1>{{th `Spiel <em>anlegen</em>`}}</h1>
@@ -76,7 +76,7 @@
     </div>
   </section>
 
-  <div class="actions"><button class="btn" type="submit">{{if $f.New}}{{t "Spiel anlegen"}}{{else}}{{t "Speichern"}}{{end}}</button> <a class="btn-outline" href="{{if $f.New}}/spiele{{else}}/spiele/{{$f.ID}}{{end}}">{{t "Abbrechen"}}</a></div>
+  {{/* nosemgrep: generic.html-templates.security.var-in-href.var-in-href - fixed paths and a numeric ID */}}<div class="actions"><button class="btn" type="submit">{{if $f.New}}{{t "Spiel anlegen"}}{{else}}{{t "Speichern"}}{{end}}</button> <a class="btn-outline" href="{{if $f.New}}/spiele{{else}}/spiele/{{$f.ID}}{{end}}">{{t "Abbrechen"}}</a></div>
 </form>
 {{if and (not $f.New) (ne $f.Origin "seed")}}
 <section class="section">

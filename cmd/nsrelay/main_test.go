@@ -47,3 +47,17 @@ func TestRun(t *testing.T) {
 		})
 	}
 }
+
+// /healthz names the commit only when the build set one (X-Git-SHA, ci-standards nightly audit).
+func TestBuildCommit(t *testing.T) {
+	old := commit
+	t.Cleanup(func() { commit = old })
+	commit = "unknown"
+	if got := buildCommit(); got != "" {
+		t.Errorf("buildCommit without a build commit = %q", got)
+	}
+	commit = "0123456789abcdef0123456789abcdef01234567"
+	if got := buildCommit(); got != commit {
+		t.Errorf("buildCommit = %q", got)
+	}
+}

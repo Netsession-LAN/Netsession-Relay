@@ -126,6 +126,14 @@ func runSNMPMIB(args []string, stdout, _ io.Writer) int {
 	return 0
 }
 
+// buildCommit returns the git SHA set at build time, or "" when the build did not set one.
+func buildCommit() string {
+	if commit == "unknown" {
+		return ""
+	}
+	return commit
+}
+
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
