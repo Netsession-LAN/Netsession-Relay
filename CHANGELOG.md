@@ -2,6 +2,16 @@
 
 All notable changes to Netsession Relay. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Security
+- Built with Go 1.27.5 (`toolchain go1.27.5`): fixes a vulnerability in the HTTP/2 part of the standard library's
+  `net/http` that govulncheck reports for Go 1.27.4.
+
+### Changed
+- Dependencies updated: golang.org/x/net 0.65.0, golang.org/x/crypto 0.61.0, go.opentelemetry.io/proto/otlp 1.12.0,
+  github.com/coreos/go-oidc/v3 3.22.0, modernc.org/sqlite 1.64.0.
+
 ## [1.0.4] - 2026-11-25
 
 ### Fixed

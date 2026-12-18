@@ -2,7 +2,7 @@
 
 ## Build and test
 
-Go 1.26 or newer; `go.mod` names the toolchain (`go1.27.4`), which the go command fetches by itself when yours is older. The binary is built without CGO; only the race detector needs a C compiler.
+Go 1.26 or newer; `go.mod` names the toolchain (`go1.27.5`), which the go command fetches by itself when yours is older. The binary is built without CGO; only the race detector needs a C compiler.
 
 ```sh
 go build ./cmd/nsrelay

@@ -23,7 +23,7 @@ Thanks for helping LAN parties find their games. Contributions are welcome, most
 
 ## Development
 
-Go 1.26 or newer (`go.mod` names toolchain go1.27.4, which the go command fetches when needed), no CGO for the build. Everything CI runs can be run locally:
+Go 1.26 or newer (`go.mod` names toolchain go1.27.5, which the go command fetches when needed), no CGO for the build. Everything CI runs can be run locally:
 
 ```sh
 gofmt -l cmd internal games      # must print nothing
