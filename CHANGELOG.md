@@ -2,7 +2,7 @@
 
 All notable changes to Netsession Relay. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.5] - 2026-12-18
 
 ### Security
 - Built with Go 1.27.5 (`toolchain go1.27.5`): fixes a vulnerability in the HTTP/2 part of the standard library's
