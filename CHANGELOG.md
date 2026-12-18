@@ -2,6 +2,12 @@
 
 All notable changes to Netsession Relay. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Documentation
+- How to update a running relay: "Updating" in the operations guide, one line in the README
+  (`docker compose up -d` alone keeps the old image).
+
 ## [1.0.5] - 2026-12-18
 
 ### Security

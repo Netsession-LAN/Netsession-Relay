@@ -39,6 +39,9 @@ Open `http://<server>:8080` and the setup walks you through the rest: create the
 enter your networks. No configuration file, no command line. Start in *observe* mode to see what would be relayed
 before it sends a single packet.
 
+New version out? `git pull && docker compose pull && docker compose up -d` – settings and backups stay
+([Updating](docs/operations.md#updating)).
+
 ![First-run setup: choose the trunk interface and enter the table networks](docs/images/setup.png)
 
 ## What you get

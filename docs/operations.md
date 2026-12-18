@@ -214,6 +214,32 @@ docker compose start web
 docker compose exec web nsrelay admin apply -note "after restore"
 ```
 
+## Updating
+
+`docker compose up -d` on its own does not update: the image `latest` is already on the machine, so Docker starts
+the old version again. Fetch the new one first:
+
+```sh
+cd Netsession-Relay
+docker compose exec web nsrelay backup   # a fresh backup, in case you want to go back
+git pull                 # compose.yaml and the docs of the new version
+docker compose pull      # the new image; "latest" always points to the newest release
+docker compose up -d     # recreates both containers with it
+```
+
+If the image was built from the checkout (no access to the registry), the last two steps are
+`docker compose up -d --build`.
+
+- Configuration, accounts, logo and backups live in the volumes and stay. The database is migrated automatically
+  when the web part starts; a migration never removes anything the previous version needs, so going back works too.
+- The engine starts again with the configuration it ran before (`active.json`) and leaves the VLAN interfaces in
+  place. While its container is recreated, no broadcasts are relayed – update between events, not during a match.
+- What changed is in the [changelog](https://github.com/Netsession-LAN/Netsession-Relay/blob/main/CHANGELOG.md)
+  and on the [releases page](https://github.com/Netsession-LAN/Netsession-Relay/releases).
+- To stay on one version, set `NSRELAY_IMAGE=ghcr.io/netsession-lan/netsession-relay:v1.0.5` (in a `.env` file
+  next to `compose.yaml`); to update, change the tag and run `docker compose up -d`. To go back, set the previous
+  tag; if needed, restore the backup made before the update (see "Backup and restore").
+
 ## All settings
 
 Every setting is an environment variable; none is required. `compose.yaml` passes the ones in the first table on
